@@ -1,0 +1,151 @@
+/* 1. Fuentes locales: sus licencias están en assets/fonts. */
+@font-face {
+  font-family: "Romance";
+  src: url("assets/fonts/cormorantgaramond.ttf");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Romance";
+  src: url("assets/fonts/cormorantgaramond-italic.ttf");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Texto";
+  src: url("assets/fonts/nunitosans.ttf");
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* 2. Reglas generales y colores. */
+* { box-sizing: border-box; }
+[hidden] { display: none; }
+body {
+  margin: 0;
+  background: #fff8fb;
+  color: #452235;
+  font-family: "Texto", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+}
+.contenedor {
+  width: min(1100px, 90%);
+  margin: auto;
+}
+h1, h2, h3, .marca, .firma {
+  font-family: "Romance", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+}
+h1 { font-size: clamp(2.8rem, 5vw, 4.4rem); }
+h2 { font-size: 2.8rem; }
+h3 { font-size: 2rem; }
+em, a, .firma { color: #8a294e; }
+a { text-underline-offset: 4px; }
+:focus-visible { outline: 3px solid #247263; outline-offset: 4px; }
+.marca { font-size: 2.4rem; text-decoration: none; }
+.etiqueta { font-size: .875rem; font-weight: 800; letter-spacing: 1px; }
+.nota { font-size: .875rem; color: #715c67; }
+.seccion { padding-top: 48px; padding-bottom: 48px; }
+
+/* 3. Portada y navegación. Flex organiza enlaces; Grid organiza columnas. */
+.navegacion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0;
+  gap: 20px;
+}
+nav { display: flex; gap: 20px; }
+.portada, .plan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+  padding-top: 36px;
+  padding-bottom: 52px;
+}
+.ilustracion {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border: 6px solid white;
+  border-radius: 48% 48% 16px 16px;
+}
+.boton {
+  display: inline-block;
+  padding: 14px 22px;
+  border: 0;
+  border-radius: 28px;
+  background: #8a294e;
+  color: white;
+  text-decoration: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.boton:hover { background: #64213b; }
+
+/* 4. Las tres tarjetas comparten una misma clase. */
+.tarjetas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.tarjeta, .panel {
+  padding: 28px;
+  background: white;
+  border: 1px solid #ead0dc;
+  border-radius: 20px;
+}
+.simbolo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #fbe6ef;
+  color: #8a294e;
+  text-align: center;
+  font-size: 3rem;
+  line-height: 72px;
+}
+
+/* 5. Formulario y carta. */
+.fondo-rosa { background: #f7deE8; }
+.plan { align-items: start; padding-top: 56px; }
+.firma { font-size: 2rem; font-style: italic; }
+label { display: block; font-weight: 700; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #bc9aab;
+  border-radius: 8px;
+  font: inherit;
+  background: white;
+  color: inherit;
+}
+textarea { resize: vertical; }
+.limpiar {
+  display: block;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  color: #8a294e;
+  text-decoration: underline;
+  font: inherit;
+  cursor: pointer;
+}
+.carta { border-top: 1px dashed #bc9aab; margin-top: 24px; }
+#texto-invitacion { white-space: pre-wrap; overflow-wrap: anywhere; }
+#estado { font-size: .875rem; color: #8a294e; }
+footer { text-align: center; }
+
+/* 6. Responsive: una columna en ventanas estrechas. */
+@media (max-width: 760px) {
+  .portada, .plan, .tarjetas { grid-template-columns: 1fr; gap: 24px; }
+  .navegacion { flex-wrap: wrap; }
+  .ilustracion { height: 380px; }
+  .panel, .tarjeta { padding: 22px; }
+  h2 { font-size: 2.4rem; }
+  .boton { text-align: center; }
+}

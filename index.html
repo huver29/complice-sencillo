@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tres ideas para una cita en Envigado y una invitación para compartir.">
+  <title>Cómplice · Una cita contigo</title>
+  <link rel="icon" href="assets/heart.svg">
+  <link rel="stylesheet" href="estilos.css">
+  <!-- defer espera a que el navegador termine de leer el HTML. -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="contenedor navegacion">
+    <a class="marca" href="#inicio">cómplice ♡</a>
+    <nav aria-label="Navegación principal">
+      <a href="#lugares">Lugares</a>
+      <a href="#plan">Nuestra cita</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. PORTADA: texto e imagen, sin programación. -->
+    <section id="inicio" class="contenedor portada">
+      <div>
+        <p class="etiqueta">ENVIGADO, CON EL CORAZÓN</p>
+        <h1>Que nunca nos falten<br>las ganas de<br><em>encontrarnos.</em></h1>
+        <p>Entre tantos lugares por descubrir, mi favorito sigue siendo cerquita de ti. Un café que se alarga, un camino de la mano, una tarde que termina en ese beso que imaginamos… Busquemos una excusa bonita para acercarnos y seguir escribiendo nuestra historia, una cita a la vez. 💕</p>
+        <a class="boton" href="#lugares">Encontrar nuestra próxima cita ♡</a>
+      </div>
+      <img class="ilustracion" src="assets/complice-romantico.png" width="1536" height="1024" alt="Ilustración de una pareja de la mano entre montañas y flores">
+    </section>
+
+    <!-- 2. LUGARES: tres tarjetas escritas directamente en HTML. -->
+    <section id="lugares" class="contenedor seccion">
+      <p class="etiqueta">UN RATITO PARA NOSOTROS</p>
+      <h2>Tres ideas para <em>encontrarnos.</em></h2>
+      <div class="tarjetas">
+        <article class="tarjeta">
+          <img class="simbolo" src="assets/mi-nino-cafe-logo.png" width="72" height="72" alt="Logo de Mi Niño Café">
+          <p class="etiqueta">UN CAFECITO</p>
+          <h3>Mi Niño Café</h3>
+          <p>Café de especialidad en El Vallano, sector El Salado. Una pausa para conversar y compartir juntos.</p>
+          <p>Consulta ubicación, horario y consumo con el café.</p>
+          <a href="https://linktr.ee/mininocafe" target="_blank" rel="noopener noreferrer">Consultar el café</a>
+        </article>
+        <article class="tarjeta">
+          <span class="simbolo" aria-hidden="true">♧</span>
+          <p class="etiqueta">ENTRE NATURALEZA</p>
+          <h3>Parque El Salado</h3>
+          <p>Un paseo diurno por los espacios habilitados del parque ecoturístico de Comfenalco, en El Vallano.</p>
+          <p>Confirma tarifas, apertura y actividades antes de ir.</p>
+          <a href="https://www.comfenalcoantioquia.com.co/personas/sedes/parque%2Becoturistico%2Bel%2Bsalado" target="_blank" rel="noopener noreferrer">Consultar el parque</a>
+        </article>
+        <article class="tarjeta">
+          <span class="simbolo" aria-hidden="true">✧</span>
+          <p class="etiqueta">ARTE Y CONVERSACIÓN</p>
+          <h3>Casa Museo Otraparte</h3>
+          <p>Una visita para descubrir la casa museo dedicada a Fernando González y conversar sobre sus ideas.</p>
+          <p>Consulta horarios y programación cultural.</p>
+          <a href="https://www.otraparte.org/casa-museo/" target="_blank" rel="noopener noreferrer">Consultar el museo</a>
+        </article>
+      </div>
+      <p class="nota">Información de las fuentes consultadas el 24/11/2026. Confirma las condiciones actuales con cada lugar.</p>
+    </section>
+
+    <!-- 3. FORMULARIO: required obliga a completar lugar, fecha y hora. -->
+    <section id="plan" class="fondo-rosa">
+      <div class="contenedor plan">
+        <div>
+          <p class="etiqueta">UNA PEQUEÑA PROMESA</p>
+          <h2>Hagamos tiempo<br>para <em>nosotros.</em></h2>
+          <p>Elige un lugar, ponle fecha y escribe unas palabras para tu persona favorita.</p>
+          <p class="firma">Con amor, de mí para ti. ♡</p>
+        </div>
+        <div class="panel">
+          <form id="formulario">
+            <label for="lugar">¿A dónde vamos?</label>
+            <select id="lugar" required>
+              <option value="">Elige un lugar</option>
+              <option>Mi Niño Café</option>
+              <option>Parque Ecoturístico El Salado</option>
+              <option>Casa Museo Otraparte</option>
+            </select>
+            <label for="fecha">Fecha propuesta</label>
+            <input id="fecha" type="date" required>
+            <label for="hora">Hora de Colombia</label>
+            <input id="hora" type="time" required>
+            <label for="dedicatoria">Unas palabras para ti (opcional)</label>
+            <textarea id="dedicatoria" rows="3" maxlength="250" placeholder="Quiero compartir una tarde bonita contigo…"></textarea>
+            <button class="boton" type="submit">Preparar invitación ♡</button>
+            <button class="limpiar" type="reset">Empezar de nuevo</button>
+          </form>
+          <p id="estado" role="status"></p>
+          <!-- JavaScript muestra este resultado cuando la carta está lista. -->
+          <section id="invitacion" class="carta" hidden>
+            <h3>Tenemos un recuerdo por vivir.</h3>
+            <p id="texto-invitacion"></p>
+            <a id="whatsapp" class="boton" target="_blank" rel="noopener noreferrer">Abrir WhatsApp ♡</a>
+            <p class="nota">En WhatsApp, elige destinatario y pulsa enviar.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contenedor seccion">
+    <p class="marca">cómplice ♡</p>
+    <p>Elegir un lugar. Elegirse otra vez.</p>
+    <p class="nota">La invitación es una propuesta: acuerda la cita y confirma la visita con el lugar. La web no realiza reservas.</p>
+  </footer>
+</body>
+</html>
